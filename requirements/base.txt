@@ -1,0 +1,3 @@
+# Pin versions once the stack works. Two incompatible stacks get two files and two venvs.
+numpy
+torch
