@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tail:*)",
+      "Bash(head:*)",
+      "Bash(grep:*)",
+      "Bash(ls:*)",
+      "Bash(ssh * squeue:*)",
+      "Bash(ssh * sacct:*)",
+      "Bash(ssh * sinfo:*)",
+      "Bash(python tools/parse_log.py:*)",
+      "Bash(python tools/summarize.py:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(pytest:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(bash -n:*)",
+      "Bash(python tools/digest.py:*)",
+      "Bash(python3 tools/queue_view.py:*)",
+      "Bash(python tools/queue_view.py:*)"
+    ],
+    "deny": [
+      "Bash(sbatch:*)",
+      "Bash(scancel:*)",
+      "Bash(srun:*)",
+      "Bash(ssh * sbatch:*)",
+      "Bash(ssh * scancel:*)",
+      "Bash(ssh * srun:*)",
+      "Bash(git commit:*)",
+      "Bash(git add:*)",
+      "Bash(git push:*)",
+      "Read(.env)",
+      "Read(.env.*)"
+    ]
+  }
+}

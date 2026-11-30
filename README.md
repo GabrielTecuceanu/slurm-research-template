@@ -3,6 +3,8 @@
 Template for research projects where Claude writes scripts, you submit them to SLURM, and Claude analyses the
 results from disk. Conventions are in `CLAUDE.md`; failure modes are in `docs/CLUSTER_PITFALLS.md`.
 
+Optional queue mode (`docs/QUEUE.md`, `/queue`, `/next-exp`, `/sync-docs`, `/handoff`, `tools/digest.py`): Claude submits planned jobs itself under the rules in `CLAUDE.md` §1. Off by default; see there to enable it.
+
 ## First run
 
 1. "Use this template" on GitHub (or copy the folder), then fill in section 0 of `CLAUDE.md`.

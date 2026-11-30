@@ -8,9 +8,9 @@ set -euo pipefail    # a child `bash exp/x.sh` does NOT inherit the options env.
 . "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-ITERS="${ITERS:-3000}"
-LR="${LR:-0.01}"
-DET="${DET:-0}"
+knob ITERS 3000
+knob LR 0.01
+knob DET 0        # deterministic kernels; part of the identity
 SMOKE=""
 SEED_LIST="${SEEDS:-0 1 2 3 4 5}"
 

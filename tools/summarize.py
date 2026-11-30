@@ -3,6 +3,7 @@
     python tools/summarize.py results/example__iters3000__lr0.01__det0__s0.json results/example__...__s1.json
     python tools/summarize.py 'results/example__iters3000__lr0.01__det0__s*.json'     # a glob = a family summary only
 A path (no glob characters) that is missing or empty is reported as MISSING and counts as nan: never silently dropped.
+Result files are {"config": {...}, "metrics": {...}}; only "metrics" (numeric values) is summarised.
 Prints n (of expected), mean +- sd per metric."""
 import glob
 import json
@@ -11,7 +12,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG_KEYS = ("seed", "iters", "lr", "det")   # echoed config, not metrics
 
 
 def load(arg):
@@ -28,6 +28,11 @@ def _read(p):
         return None
 
 
+def _metrics(r):
+    m = r.get("metrics") if isinstance(r, dict) else None
+    return m if isinstance(m, dict) else None
+
+
 def main(args):
     items = [it for a in args for it in load(a)]
     if not items:
@@ -39,7 +44,9 @@ def main(args):
     print(f"n_expected={len(rows)} n_present={len(present)} n_missing={len(missing)}")
     for m in missing:
         print(f"  MISSING: {m}")
-    metrics = sorted({k for r in present for k, v in r.items() if isinstance(v, (int, float)) and k not in CONFIG_KEYS})
+    rows = [None if r is None else _metrics(r) for r in rows]
+    present = [r for r in rows if r is not None]
+    metrics = sorted({k for r in present for k, v in r.items() if isinstance(v, (int, float)) and not isinstance(v, bool)})
     print(f"  {'metric':<28} {'n':>7} {'mean':>10} {'sd':>10}")
     for m in metrics:
         vals = [r.get(m, float("nan")) if r is not None else float("nan") for r in rows]

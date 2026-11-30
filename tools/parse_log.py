@@ -7,8 +7,9 @@ import re
 import sys
 
 PATTERNS = re.compile(
-    r"Traceback|Error|ERROR|Exception|NO VISIBLE GPU|CUDA|out of memory|OOM|Killed|No space|ENOSPC|"
-    r"MISSING|EXPECT=|DUE TO TIME LIMIT|CANCELLED|\bnan\b|\bNaN\b|no kernel image"
+    r"Traceback|Error|ERROR|Exception|NO VISIBLE GPU|CUDA error|CUDA out of memory|out of memory|OOM|Killed|"
+    r"No space|ENOSPC|MISSING|EXPECT=|DUE TO TIME LIMIT|CANCELLED|\bnan\b|\bNaN\b|no kernel image|"
+    r"NCCL|knob .* collides"
 )
 
 

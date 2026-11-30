@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Example tool: replace the body of run() with real work. Keep the shape:
-args in -> result JSON (metrics as keys, args echoed) + .meta.json sidecar out, written atomically."""
+args in -> result JSON ({"config": ..., "metrics": ...}) + .meta.json sidecar out, written atomically."""
 import argparse
 import json
 import sys
@@ -28,7 +28,8 @@ def main():
 
     t0 = time.time()
     metrics = run(a.seed, a.iters, a.lr, a.det)
-    result = {"seed": a.seed, "iters": a.iters, "lr": a.lr, "det": a.det, **metrics}   # echo config INTO the result
+    # config and metrics are separate keys: summarize.py reads only "metrics", so new knobs need no code change
+    result = {"config": {"seed": a.seed, "iters": a.iters, "lr": a.lr, "det": a.det}, "metrics": metrics}
     common.atomic_write(a.out, json.dumps(result, indent=2))
     common.write_meta(a.out, vars(a), wall_s=round(time.time() - t0, 1))
     print(f"wrote {a.out}")
